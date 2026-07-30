@@ -5,7 +5,12 @@
           "name": "Commerce",
           "handler": {
             "graphql": {
-              "endpoint": "https://na1-sandbox.api.commerce.adobe.com/Fi2gzVwbDF6oGEryJaovZ2/graphql"
+              "endpoint": "https://na1-sandbox.api.commerce.adobe.com/Fi2gzVwbDF6oGEryJaovZ2/graphql",
+              "operationHeaders": {
+                "Magento-Website-Code": "base",
+                "Magento-Store-Code": "main_website_store",
+                "Magento-Store-View-Code": "default"
+              }
             }
           }
         },
