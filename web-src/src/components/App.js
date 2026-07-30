@@ -46,8 +46,8 @@ function App (props) {
             </View>
             <View gridArea='content' padding='size-200'>
               <Routes>
-                <Route path='/' element={<Home />} />
-                <Route path='/dashboard' element={<Dashboard runtime={props.runtime} ims={props.ims} />}/>
+                <Route path='/' element={<Dashboard runtime={props.runtime} ims={props.ims} />}/>
+                <Route path='/home' element={<Home />} />
                 <Route path='/actions' element={<ActionsForm runtime={props.runtime} ims={props.ims} />}/>
                 <Route path='/about' element={<About />}/>
               </Routes>

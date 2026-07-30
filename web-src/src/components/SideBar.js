@@ -1,4 +1,4 @@
-/* 
+/*
 * <license header>
 */
 
@@ -15,16 +15,16 @@ function SideBar () {
                     end
                     to="/"
                 >
-                    Home
+                    Enrichment console
                 </NavLink>
             </li>
             <li className="SideNav-item">
                 <NavLink
                     className={({ isActive }) => `SideNav-itemLink ${isActive ? 'is-selected' : ''}`}
                     aria-current="page"
-                    to="/dashboard"
+                    to="/home"
                 >
-                    Enrichment console
+                    Home
                 </NavLink>
             </li>
             <li className="SideNav-item">

@@ -4,7 +4,7 @@
  * renders the enriched results. Operator-facing, runs inside Experience Cloud.
  */
 
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import {
   View,
@@ -16,6 +16,7 @@ import {
   StatusLight,
   ProgressCircle
 } from '@adobe/react-spectrum'
+import Chart from 'chart.js/auto'
 
 import allActions from '../config.json'
 import actionWebInvoke from '../utils'
@@ -85,11 +86,38 @@ const Dashboard = (props) => {
   const [rows, setRows] = useState(SKUS.map((sku) => ({ sku, status: 'idle' })))
   const [running, setRunning] = useState(false)
   const [lastRun, setLastRun] = useState(null)
+  const canvasRef = useRef(null)
 
   const enriched = rows.filter((r) => r.sustainabilityScore != null)
   const avg = enriched.length
     ? Math.round(enriched.reduce((s, r) => s + r.sustainabilityScore, 0) / enriched.length)
     : null
+
+  useEffect(() => {
+    if (!canvasRef.current || enriched.length === 0) return undefined
+    const chart = new Chart(canvasRef.current, {
+      type: 'bar',
+      data: {
+        labels: enriched.map((r) => r.sku),
+        datasets: [{
+          data: enriched.map((r) => r.sustainabilityScore),
+          backgroundColor: '#2a78d6',
+          borderRadius: 4,
+          barThickness: 22
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, max: 100, grid: { color: '#e1e0d9' } },
+          x: { grid: { display: false } }
+        }
+      }
+    })
+    return () => chart.destroy()
+  }, [rows])
 
   async function runEnrichment () {
     if (!ENRICH_ACTION) return
@@ -145,7 +173,16 @@ const Dashboard = (props) => {
         {lastRun ? `Last run ${lastRun}` : 'Not run yet — click Run enrichment'}
       </Text>
 
-      <View marginTop='size-200' borderWidth='thin' borderColor='gray-300' borderRadius='medium' overflow='hidden'>
+      {enriched.length > 0 && (
+        <View marginTop='size-300'>
+          <Text UNSAFE_style={MUTED}>Sustainability score by product</Text>
+          <View UNSAFE_style={{ position: 'relative', height: '200px', marginTop: '8px' }}>
+            <canvas ref={canvasRef} role='img' aria-label='Bar chart of sustainability score by product' />
+          </View>
+        </View>
+      )}
+
+      <View marginTop='size-300' borderWidth='thin' borderColor='gray-300' borderRadius='medium' overflow='hidden'>
         <HeaderRow />
         {rows.map((row) => <ProductRow key={row.sku} row={row} />)}
       </View>
