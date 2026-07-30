@@ -8,7 +8,7 @@ application:
         actions:
           product-enrichment:
             function: actions/product-enrichment/index.js
-            web: "yes"
+            web: 'yes'
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: info
