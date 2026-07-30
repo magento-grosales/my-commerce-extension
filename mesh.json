@@ -1,5 +1,12 @@
 {
     "meshConfig": {
+      "responseConfig": {
+        "CORS": {
+          "origin": "*",
+          "methods": ["GET", "POST"],
+          "maxAge": 60480
+        }
+      },
       "sources": [
         {
           "name": "Commerce",
