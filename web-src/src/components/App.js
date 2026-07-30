@@ -8,6 +8,7 @@ import ErrorBoundary from 'react-error-boundary'
 import { HashRouter as Router, Routes, Route } from 'react-router-dom'
 import SideBar from './SideBar'
 import ActionsForm from './ActionsForm'
+import Dashboard from './Dashboard'
 import { Home } from './Home'
 import { About } from './About'
 
@@ -46,6 +47,7 @@ function App (props) {
             <View gridArea='content' padding='size-200'>
               <Routes>
                 <Route path='/' element={<Home />} />
+                <Route path='/dashboard' element={<Dashboard runtime={props.runtime} ims={props.ims} />}/>
                 <Route path='/actions' element={<ActionsForm runtime={props.runtime} ims={props.ims} />}/>
                 <Route path='/about' element={<About />}/>
               </Routes>
